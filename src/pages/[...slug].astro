@@ -1,5 +1,5 @@
 ---
-import {services,routes} from '../data'
+import {services,routes,story} from '../data'
 import '@fontsource-variable/manrope/index.css'
 import '../style.css'
 import QR from 'qrcode'
@@ -33,12 +33,19 @@ const phone='<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColo
 </div></section>
 <section class="wrap products"><h2>{t('Nos assurances','Our insurance options')}</h2>
 <div class="grid">{items.map(([name],i)=><a href={url(i+1)}><img src={base+i+'.webp'} alt=""/><strong>{name}</strong><span set:html={arrow}/></a>)}</div></section>
-<section class="story"><div class="wrap"><h2>{t('Un courtier à vos côtés','A broker by your side')}</h2><div class="steps">{(l?['Listen|Tell us about your home, your work and what matters most to you.','Compare|We walk you through the differences in coverage, deductibles and cost.','Support|When your plans change or you need to make a claim, your broker can guide you.']:['Vous écouter|Parlez-nous de votre quotidien, de vos projets et de ce qui compte pour vous.','Comparer les offres|Nous vous expliquons les différences entre les protections, les franchises et les primes.','Vous accompagner|Votre situation change ou vous avez une réclamation à faire ? Votre courtier vous guide.']).map((a,i)=><article><b>0{i+1}</b><h3>{a.split('|')[0]}</h3>{a.split('|')[1]}</article>)}</div></div></section>
+<section class="story"><div class="wrap">
+<h2>{story[l][0]}</h2><p class="lead">{story[l][1]}</p>
+<div class="steps">{story[l].slice(2).map((a,i)=><article><b>0{i+1}</b><h3>{a.split('|')[0]}</h3>{a.split('|')[1]}</article>)}</div></div></section>
 </>}
 {item && <section class="wrap inner"><a href={url(0)}>← {labels[0]}</a><div class="split"><div><h1>{item[1]}</h1><p>{item[2]}</p>{p<3?<a class="btn" href={url(5)+(p===1?'#auto':'#habitation')}>{quote}<Fragment set:html={arrow}/></a>:<button class="btn call">{call}</button>}</div><img src={base+(p-1)+'.webp'} alt=""/></div>
-<h2>{t('À discuter avec votre courtier','Topics to discuss with your broker')}</h2>
-{item.slice(3).map(a=><details><summary>{a.split('|')[0]}</summary>{a.split('|')[1]}</details>)}</section>}
-{p===5 && <section class="wrap inner"><a href={url(0)}>← {labels[0]}</a><h1>{quote}</h1><p>{t('Choisissez une assurance ou scannez le code pour ouvrir la démo sur votre téléphone.','Choose coverage or scan a code to open the demo on your phone.')}</p>
+<div class="guide">
+<h2>{item[3]}</h2><p class="lead">{item[4]}</p>
+{item.slice(5).map(a=><details><summary>{a.split('|')[0]}</summary><p>{a.split('|')[1]}</p></details>)}
+<div class="follow"><div><h3>{t('Parlons de votre situation','Let’s talk about your situation')}</h3>
+<span>{t('Les protections dépendent des conditions, des limites et des exclusions de votre contrat.','Coverage depends on your policy’s terms, limits and exclusions.')}</span></div>
+<button class="btn call"><Fragment set:html={phone}/>{call}</button></div>
+</div></section>}
+{p===5 && <section class="wrap inner"><a href={url(0)}>← {labels[0]}</a><h1>{quote}</h1><p>{t('Vous avez votre contrat actuel sous la main ? Il vous aidera à comparer vos protections et vos franchises. Choisissez une assurance ou scannez son code pour ouvrir la démo sur votre téléphone.','Have your current policy handy? It can help you compare your coverage and deductibles. Choose a product or scan its code to open the demo on your phone.')}</p>
 <div class="choices">{codes.map((src,i)=><article id={i?'habitation':'auto'}><h3>{items[i][1]}</h3><img src={src} alt={'QR · '+items[i][1]}/><button class="btn preview" data-name={items[i][1]}>{t('Voir la démo','Preview quote process')}<Fragment set:html={arrow}/></button></article>)}</div>
 <button class="call"><Fragment set:html={phone}/>{call}</button></section>}
 </main>
